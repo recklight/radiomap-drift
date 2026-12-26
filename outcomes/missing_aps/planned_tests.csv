@@ -1,0 +1,10 @@
+family,question,asks,parts,shift,method,reference,difference_m,low_95,high_95,p,p_holm,supported
+first plan,VCM beats KNN between the phones of TUJI1,a gain,1,phones_tuji,vcm,knn,-0.7334653694144411,-0.8065288289767847,-0.6603159567085091,9.999000099990002e-05,0.0005999400059994001,True
+first plan,VCM is no worse than KNN when people face the other way,no loss,1,facing_library,vcm,knn,-0.4401817050583139,-0.5449846020247362,-0.33355787225771,9.999000099990002e-05,0.0005999400059994001,True
+first plan,VCM is no worse than KNN over the months in the library,no loss,1,months_library,vcm,knn,-0.6031029727225992,-0.7411841632117696,-0.4647303660835631,9.999000099990002e-05,0.0005999400059994001,True
+first plan,VCM is no worse than KNN over the months in the office building,no loss,1,months_office,vcm,knn,-1.93453570193493,-2.6734187906450724,-1.2419409509221138,9.999000099990002e-05,0.0005999400059994001,True
+first plan,VCM beats each of five other methods between the phones of TUJI1,a gain,5,phones_tuji,vcm,reported_only,-0.24950479435444395,-0.32371352151702515,-0.17643875351590485,1.0,1.0,False
+first plan,VCM beats KNN between the phones of UJIIndoorLoc,a gain,1,phones_campus,vcm,knn,-1.2719563556828977,-2.1261367773848243,-0.49062620682837443,0.026297370262973702,0.052594740525947405,False
+second plan,VCM beats KNN between the phones of DLULIB,a gain,1,phones_dlulib,vcm,knn,0.0,0.0,0.0,1.0,1.0,False
+second plan,VCM beats KNN between the devices of Tampere,a gain,1,phones_tampere,vcm,knn,-0.4912969821694402,-0.7744753705990656,-0.22406766825750826,0.5357464253574643,1.0,False
+"second plan, switching",Switching to VCM with CORAL does no harm between phones,no loss,4,phones_tampere,vcm_or_coral,vcm,1.2963417758150353,1.0407586115683938,1.5807952424334026,1.0,1.0,False

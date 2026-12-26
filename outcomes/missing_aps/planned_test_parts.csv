@@ -1,0 +1,10 @@
+question,shift,method,reference,difference_m,low_95,high_95,p
+VCM beats each of five other methods between the phones of TUJI1,phones_tuji,vcm,reported_only,-0.24950479435444395,-0.32371352151702515,-0.17643875351590485,1.0
+VCM beats each of five other methods between the phones of TUJI1,phones_tuji,vcm,strongest_ap,-0.14131847933108022,-0.24298436614856292,-0.03998124375084188,1.0
+VCM beats each of five other methods between the phones of TUJI1,phones_tuji,vcm,heq_knn,-1.0706279695609737,-1.1602860084822646,-0.9830949829747134,9.999000099990002e-05
+VCM beats each of five other methods between the phones of TUJI1,phones_tuji,vcm,coral_knn,-1.0476003757252839,-1.1592010667994082,-0.9365365016978956,9.999000099990002e-05
+VCM beats each of five other methods between the phones of TUJI1,phones_tuji,vcm,ot_knn,-1.485100646843816,-1.5956852301791624,-1.373454189939829,9.999000099990002e-05
+Switching to VCM with CORAL does no harm between phones,phones_tuji,vcm_or_coral,vcm,0.03422891990647292,-0.009695529687479883,0.07904419984320386,9.999000099990002e-05
+Switching to VCM with CORAL does no harm between phones,phones_campus,vcm_or_coral,vcm,0.17065647652343863,-0.21733691161372137,0.6655376193597257,0.08809119088091191
+Switching to VCM with CORAL does no harm between phones,phones_dlulib,vcm_or_coral,vcm,0.0,0.0,0.0,9.999000099990002e-05
+Switching to VCM with CORAL does no harm between phones,phones_tampere,vcm_or_coral,vcm,1.2963417758150353,1.0407586115683938,1.5807952424334026,1.0

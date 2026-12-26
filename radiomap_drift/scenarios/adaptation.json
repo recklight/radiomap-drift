@@ -1,0 +1,110 @@
+{
+  "about": "The main comparison: 171 tasks in four shifts, KNN and an MLP, and the methods that adapt them without labels.",
+  "shifts": {
+    "phones_tuji": {
+      "about": "TUJI1: the map comes from one phone, the scans from another; every ordered pair of its five phones",
+      "survey": "tuji_2023",
+      "for_each": {"mapped": {"values_of": "phone"}, "used": {"values_of": "phone"}},
+      "skip_equal": ["mapped", "used"],
+      "name": "{mapped} to {used}",
+      "map": {"part": "train", "phone": "$mapped"},
+      "pool": {"part": "train", "phone": "$used"},
+      "test": {"part": "test", "phone": "$used"},
+      "no_shift": {"part": "test", "phone": "$mapped"}
+    },
+    "facing_library": {
+      "about": "UJI LIB: the map faces one way along the shelves, the users the other",
+      "survey": "uji_lib",
+      "only": {"phone": ["S3"], "file": ["trn01", "tst01", "tst02", "tst03"]},
+      "for_each": {
+        "month": {"from": 2, "to": 25},
+        "floor": [3, 5],
+        "turn": [{"map": "up", "users": "down"}, {"map": "down", "users": "up"}]
+      },
+      "name": "month {month:02d}, floor {floor}, {turn[map]} to {turn[users]}",
+      "group": "floor {floor}",
+      "map": {"file": "trn01", "month": "$month", "floor": "$floor", "faces": "$turn.map"},
+      "pool": {"file": "trn01", "month": "$month", "floor": "$floor", "faces": "$turn.users"},
+      "test": {"file": ["tst01", "tst02", "tst03"], "month": "$month", "floor": "$floor", "faces": "$turn.users"},
+      "no_shift": {"file": ["tst01", "tst02", "tst03"], "month": "$month", "floor": "$floor", "faces": "$turn.map"}
+    },
+    "months_library": {
+      "about": "UJI LIB: the map is that of month 2, the scans come from each later month",
+      "survey": "uji_lib",
+      "only": {"phone": ["S3"], "file": ["trn01", "tst01", "tst02", "tst03"]},
+      "for_each": {"floor": [3, 5], "month": {"from": 3, "to": 25}},
+      "name": "floor {floor}, month 02 to {month:02d}",
+      "group": "floor {floor}",
+      "map": {"file": "trn01", "month": 2, "floor": "$floor"},
+      "pool": {"file": "trn01", "month": "$month", "floor": "$floor"},
+      "test": {"file": ["tst01", "tst02", "tst03"], "month": "$month", "floor": "$floor"},
+      "no_shift": {"file": ["tst01", "tst02", "tst03"], "month": 2, "floor": "$floor"}
+    },
+    "months_office": {
+      "about": "UMinho DSI: the map is the survey of 2019-06-11, the scans come from nine later surveys",
+      "survey": "uminho",
+      "for_each": {
+        "date": [
+          "2019-07-03", "2019-07-29", "2019-09-11", "2019-10-09", "2019-11-13", "2019-12-11",
+          "2020-01-15", "2020-02-19", "2021-04-23"
+        ]
+      },
+      "name": "2019-06-11 to {date}",
+      "map": {"date": "2019-06-11", "half": "first"},
+      "pool": {"date": "$date", "half": "first"},
+      "test": {"date": "$date", "half": "second"},
+      "no_shift": {"date": "2019-06-11", "half": "second"}
+    }
+  },
+  "methods": {
+    "knn": {},
+    "heq_knn": {},
+    "zscore_knn": {},
+    "coral_knn": {},
+    "ot_knn": {},
+    "mlp": {},
+    "heq_mlp": {},
+    "zscore_mlp": {},
+    "adabn_mlp": {},
+    "tent_mlp": {},
+    "dann_mlp": {},
+    "knn_no_shift": {"use": "knn", "on": "no_shift"},
+    "mlp_no_shift": {"use": "mlp", "on": "no_shift"}
+  },
+  "for_own_data": {
+    "knn": null,
+    "heq_knn": "knn",
+    "zscore_knn": "knn",
+    "coral_knn": "knn",
+    "ot_knn": "knn",
+    "mlp": "knn",
+    "adabn_mlp": "mlp",
+    "tent_mlp": "mlp"
+  },
+  "scoring": {
+    "margin_m": 0.5,
+    "draws": 10000,
+    "seed": 20261130,
+    "against_heq": {
+      "coral_knn": "heq_knn",
+      "ot_knn": "heq_knn",
+      "dann_mlp": "heq_mlp",
+      "adabn_mlp": "heq_mlp",
+      "tent_mlp": "heq_mlp"
+    },
+    "against_own_locator": {
+      "heq_knn": "knn",
+      "coral_knn": "knn",
+      "ot_knn": "knn",
+      "heq_mlp": "mlp",
+      "dann_mlp": "mlp",
+      "adabn_mlp": "mlp",
+      "tent_mlp": "mlp"
+    },
+    "versions": {
+      "all four shifts": {},
+      "without months_library": {"without_shift": "months_library"},
+      "without the survey of 2021": {"without_task": "2019-06-11 to 2021-04-23"}
+    }
+  }
+}

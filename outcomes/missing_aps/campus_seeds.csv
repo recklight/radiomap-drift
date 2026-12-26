@@ -1,0 +1,10 @@
+seed,question,p,p_holm,supported
+20261130,VCM beats KNN between the phones of UJIIndoorLoc,0.026297370262973702,0.052594740525947405,False
+11,VCM beats KNN between the phones of UJIIndoorLoc,0.025297470252974703,0.050594940505949405,False
+22,VCM beats KNN between the phones of UJIIndoorLoc,0.0263973602639736,0.0527947205279472,False
+33,VCM beats KNN between the phones of UJIIndoorLoc,0.025797420257974202,0.051594840515948405,False
+44,VCM beats KNN between the phones of UJIIndoorLoc,0.027297270272972702,0.054594540545945404,False
+55,VCM beats KNN between the phones of UJIIndoorLoc,0.024797520247975203,0.049595040495950406,True
+66,VCM beats KNN between the phones of UJIIndoorLoc,0.0273972602739726,0.0547945205479452,False
+77,VCM beats KNN between the phones of UJIIndoorLoc,0.023297670232976703,0.04659534046595341,True
+88,VCM beats KNN between the phones of UJIIndoorLoc,0.0254974502549745,0.050994900509949,False

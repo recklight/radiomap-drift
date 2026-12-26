@@ -1,0 +1,52 @@
+name: pytest
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master, main]
+
+defaults:
+  run:
+    shell: bash  # PowerShell judges a step of several lines by the last one only
+
+env:
+  PYTHONUTF8: "1"  # the Windows runner prints in cp1252 otherwise
+
+jobs:
+  newest:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q  # without PyTorch the tests of the networks are skipped
+      - run: python examples/made_up_shift.py
+
+  networks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev,networks]"
+      - run: pytest -q
+
+  oldest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.10"}
+      - run: >-
+          pip install -e . "numpy==1.24.*" "scipy==1.10.*" "pandas==2.0.*" "POT==0.9.4"
+          "openpyxl==3.1.*" "pytest==8.0.*"
+      - run: pytest -q

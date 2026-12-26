@@ -1,0 +1,13 @@
+# written by the command line tool and the examples
+/data/
+/runs/
+/rescored/
+/examples/out/
+
+__pycache__/
+*.egg-info/
+/build/
+/dist/
+.venv/
+.pytest_cache/
+.ruff_cache/

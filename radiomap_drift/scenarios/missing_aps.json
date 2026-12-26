@@ -1,0 +1,222 @@
+{
+  "about": "Visibility-calibrated matching (VCM) on the shifts of the main comparison, and on three data sets it was not developed on.",
+  "methods_from": "matching.missing_aps",
+  "shifts_from": "adaptation",
+  "shifts": {
+    "phones_campus": {
+      "about": "UJIIndoorLoc: later scans with phones that took no part in mapping",
+      "survey": "ujiindoorloc",
+      "for_each": {
+        "at": {"values_of": ["building", "floor"], "except": [{"building": 0, "floor": 1}]}
+      },
+      "name": "building {at[building]}, floor {at[floor]}",
+      "group": "building {at[building]}, floor {at[floor]}",
+      "map": {"part": "train", "building": "$at.building", "floor": "$at.floor"},
+      "pool": "test",
+      "test": {
+        "part": "later", "building": "$at.building", "floor": "$at.floor", "phone": {"not": [13, 14]}
+      },
+      "at_least": {"test": 1},
+      "skip_methods": ["vcm_no_shift", "knn_no_shift"]
+    },
+    "months_campus": {
+      "about": "UJIIndoorLoc: later scans with the two phones that also took part in mapping",
+      "survey": "ujiindoorloc",
+      "for_each": {
+        "at": {"values_of": ["building", "floor"], "except": [{"building": 0, "floor": 1}]}
+      },
+      "name": "building {at[building]}, floor {at[floor]}",
+      "group": "building {at[building]}, floor {at[floor]}",
+      "map": {"part": "train", "building": "$at.building", "floor": "$at.floor"},
+      "pool": "test",
+      "test": {
+        "part": "later", "building": "$at.building", "floor": "$at.floor", "phone": [13, 14]
+      },
+      "at_least": {"test": 1},
+      "skip_methods": ["vcm_no_shift", "knn_no_shift", "vcm_then_coral", "vcm_or_coral"]
+    },
+    "phones_dlulib": {
+      "about": "DLULIB: each phone against a map of the other phones that scanned the same points",
+      "survey": "dlulib",
+      "for_each": {"at": {"values_of": ["floor", "phone", "crew"]}},
+      "name": "floor {at[floor]}, {at[phone]}",
+      "group": "floor {at[floor]}",
+      "map": {"part": "train", "crew": "$at.crew", "phone": {"not": "$at.phone"}},
+      "pool": {"part": "train", "floor": "$at.floor", "phone": "$at.phone"},
+      "test": {"part": "test", "floor": "$at.floor", "phone": "$at.phone"},
+      "no_shift": {"part": "test", "crew": "$at.crew", "phone": {"not": "$at.phone"}},
+      "skip_methods": ["vcm_no_shift", "knn_weighted", "vcm_weighted", "all_pairs", "rank_order"]
+    },
+    "phones_dlulib_minus100": {
+      "about": "The same with -100 dBm read as not heard. Exploratory, added after the planned test",
+      "survey": "dlulib",
+      "only": {"unheard": [-100]},
+      "for_each": {"at": {"values_of": ["floor", "phone", "crew"]}},
+      "name": "floor {at[floor]}, {at[phone]}",
+      "group": "floor {at[floor]}",
+      "map": {"part": "train", "crew": "$at.crew", "phone": {"not": "$at.phone"}},
+      "pool": {"part": "train", "floor": "$at.floor", "phone": "$at.phone"},
+      "test": {"part": "test", "floor": "$at.floor", "phone": "$at.phone"},
+      "no_shift": {"part": "test", "crew": "$at.crew", "phone": {"not": "$at.phone"}},
+      "skip_methods": ["vcm_no_shift", "knn_weighted", "vcm_weighted", "all_pairs", "rank_order"]
+    },
+    "phones_tampere": {
+      "about": "Tampere: each device against a map of all others on the floor",
+      "survey": "tampere",
+      "for_each": {"at": {"values_of": ["height", "phone"]}},
+      "name": "floor at {at[height]} m, {at[phone]}",
+      "group": "floor at {at[height]} m",
+      "map": {"height": "$at.height", "phone": {"not": "$at.phone"}},
+      "pool": {"part": "train", "height": "$at.height", "phone": "$at.phone"},
+      "test": {"part": "test", "height": "$at.height", "phone": "$at.phone"},
+      "at_least": {"map": 100, "pool": 5, "test": 20},
+      "skip_methods": [
+        "vcm_no_shift", "knn_no_shift", "knn_weighted", "vcm_weighted", "all_pairs", "rank_order"
+      ]
+    }
+  },
+  "methods": {
+    "knn": {},
+    "vcm": {},
+    "reported_only": {},
+    "strongest_ap": {},
+    "heq_knn": {},
+    "coral_knn": {},
+    "ot_knn": {},
+    "vcm_share_only": {},
+    "knn_weighted": {},
+    "vcm_weighted": {},
+    "all_pairs": {},
+    "rank_order": {},
+    "vcm_then_coral": {},
+    "vcm_or_coral": {},
+    "knn_no_shift": {"use": "knn", "on": "no_shift"},
+    "vcm_no_shift": {"use": "vcm", "on": "no_shift", "pool": "map"}
+  },
+  "for_own_data": {"vcm": "knn"},
+  "scoring": {
+    "margin_m": 0.5,
+    "draws": 10000,
+    "seed": 20261130,
+    "planned_tests": {
+      "first plan": [
+        {
+          "question": "VCM beats KNN between the phones of TUJI1",
+          "shifts": ["phones_tuji"], "method": "vcm", "against": ["knn"], "asks": "a gain"
+        },
+        {
+          "question": "VCM is no worse than KNN when people face the other way",
+          "shifts": ["facing_library"], "method": "vcm", "against": ["knn"], "asks": "no loss"
+        },
+        {
+          "question": "VCM is no worse than KNN over the months in the library",
+          "shifts": ["months_library"], "method": "vcm", "against": ["knn"], "asks": "no loss"
+        },
+        {
+          "question": "VCM is no worse than KNN over the months in the office building",
+          "shifts": ["months_office"], "method": "vcm", "against": ["knn"], "asks": "no loss"
+        },
+        {
+          "question": "VCM beats each of five other methods between the phones of TUJI1",
+          "shifts": ["phones_tuji"], "method": "vcm",
+          "against": ["reported_only", "strongest_ap", "heq_knn", "coral_knn", "ot_knn"],
+          "asks": "a gain"
+        },
+        {
+          "question": "VCM beats KNN between the phones of UJIIndoorLoc",
+          "shifts": ["phones_campus"], "method": "vcm", "against": ["knn"], "asks": "a gain"
+        }
+      ],
+      "second plan": [
+        {
+          "question": "VCM beats KNN between the phones of DLULIB",
+          "shifts": ["phones_dlulib"], "method": "vcm", "against": ["knn"], "asks": "a gain"
+        },
+        {
+          "question": "VCM beats KNN between the devices of Tampere",
+          "shifts": ["phones_tampere"], "method": "vcm", "against": ["knn"], "asks": "a gain"
+        }
+      ],
+      "second plan, switching": [
+        {
+          "question": "Switching to VCM with CORAL does no harm between phones",
+          "shifts": ["phones_tuji", "phones_campus", "phones_dlulib", "phones_tampere"],
+          "method": "vcm_or_coral", "against": ["vcm"], "asks": "no loss"
+        }
+      ]
+    },
+    "against_others": {
+      "first plan": {
+        "shifts": ["phones_tuji", "facing_library", "months_library", "months_office", "phones_campus"],
+        "method": "vcm",
+        "against": [
+          "knn", "reported_only", "strongest_ap", "heq_knn", "coral_knn", "ot_knn", "vcm_share_only"
+        ]
+      },
+      "second plan": {
+        "shifts": ["phones_dlulib", "phones_tampere"],
+        "method": "vcm",
+        "against": ["knn", "reported_only", "strongest_ap", "coral_knn", "ot_knn"]
+      },
+      "exploratory": {
+        "shifts": ["phones_dlulib_minus100"],
+        "method": "vcm",
+        "against": ["knn", "reported_only", "strongest_ap", "coral_knn", "ot_knn"]
+      }
+    }
+  },
+  "checks": {
+    "older_rules": {
+      "use": "against_reference",
+      "shifts": [
+        "phones_tuji", "facing_library", "months_library", "months_office", "phones_campus",
+        "phones_dlulib", "phones_tampere", "phones_dlulib_minus100"
+      ],
+      "pairs": [["reported_only", "knn"], ["strongest_ap", "knn"]]
+    },
+    "vcm_against_heq": {
+      "use": "against_reference",
+      "shifts": ["phones_dlulib", "phones_tampere", "phones_dlulib_minus100"],
+      "pairs": [["vcm", "heq_knn"]]
+    },
+    "vcm_then_coral": {
+      "use": "against_reference",
+      "shifts": ["phones_dlulib_minus100"],
+      "pairs": [["vcm_then_coral", "vcm"]]
+    },
+    "switching": {
+      "use": "switched",
+      "shifts": [
+        "phones_tuji", "facing_library", "months_library", "months_office", "phones_campus",
+        "phones_dlulib", "phones_tampere", "phones_dlulib_minus100"
+      ],
+      "method": "vcm_or_coral",
+      "reference": "vcm"
+    },
+    "one_phone_as_target": {
+      "shift": "phones_tuji",
+      "phone": "A12",
+      "methods": [
+        "knn", "vcm", "vcm_share_only", "reported_only", "strongest_ap", "heq_knn", "coral_knn", "ot_knn"
+      ]
+    },
+    "leave_one_device_out": {
+      "use": "without_each_task",
+      "shift": "phones_tampere",
+      "method": "vcm",
+      "reference": "knn"
+    },
+    "days_together": {
+      "shift": "phones_tampere",
+      "methods": ["reported_only", "strongest_ap", "vcm"],
+      "reference": "knn",
+      "together": ["phone", "day"]
+    },
+    "campus_seeds": {
+      "use": "planned_test_seeds",
+      "family": "first plan",
+      "shift": "phones_campus",
+      "seeds": [11, 22, 33, 44, 55, 66, 77, 88]
+    }
+  }
+}

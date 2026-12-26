@@ -1,0 +1,47 @@
+{
+  "tuji_2023": {
+    "url": "https://zenodo.org/api/records/7641701/files/DATASET.zip/content",
+    "md5": "27e80f4a98387f2417d2e0760af2671f",
+    "sha256": "bc943587c7d6c55f7a4e9e946b72dcad476bfadcb99935ea35c3ba4084dbf008",
+    "megabytes": 1,
+    "members": ["DATASET/"]
+  },
+  "uji_lib": {
+    "url": "https://zenodo.org/api/records/3748719/files/UJI_LIB_DB_v2.2.zip/content",
+    "md5": "a45773662173fdbb8088ab952ff298ce",
+    "sha256": "0a74d814be48359dc4b9f7aee26cf8905574d4999db722aa477cfd571a2ce505",
+    "megabytes": 6,
+    "members": ["db/"]
+  },
+  "uminho": {
+    "url": "https://zenodo.org/api/records/6928554/files/UM_DSI_DB_v1.1.0_full.zip/content",
+    "md5": "e20211cf3676242781a7809e100852ab",
+    "sha256": "b17294b17e28343ea440aed94cffb2f92959d31faa07b2e4a7324e6cb7eb4a6a",
+    "megabytes": 724,
+    "members": [
+      "UM_DSI_DB_v1.1.0_full/data/site_surveys/",
+      "UM_DSI_DB_v1.1.0_full/data/coords_info.csv"
+    ]
+  },
+  "ujiindoorloc": {
+    "url": "https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip",
+    "md5": "1699ee0071fa0ac43f5e59dde511f48a",
+    "sha256": "893512b82dfd7a7c345d84195b1c8019fbca0fa0d7820ce491ce5aa45ec3782f",
+    "megabytes": 1,
+    "members": ["UJIndoorLoc/"]
+  },
+  "dlulib": {
+    "url": "https://zenodo.org/api/records/19434712/files/DLULIB.zip/content",
+    "md5": "e30071a2f4bf14ed96f5f46f20468ac3",
+    "sha256": "bfa13bd1ae48dd9b636fcf1313ceb4ce25aa4b6495880ab8b4f689dbafad0953",
+    "megabytes": 6,
+    "members": ["DATASET_DLULIB/"]
+  },
+  "tampere": {
+    "url": "https://zenodo.org/api/records/889798/files/DISTRIBUTED_OPENSOURCE.zip/content",
+    "md5": "94e0debfdf2fecfa1fed74cfc417a425",
+    "sha256": "daa2e146119176988e8cb94aa7800e27efbecd4b463dae6b270b16d9ddb94581",
+    "megabytes": 1,
+    "members": ["FINGERPRINTING_DB/"]
+  }
+}

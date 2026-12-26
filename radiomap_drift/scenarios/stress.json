@@ -1,0 +1,45 @@
+{
+  "about": "Exploratory checks of the main comparison. They change none of its answers.",
+  "shifts_from": "adaptation",
+  "scores_of": "adaptation",
+  "checks": {
+    "other_margins": {"margins_m": [0.1, 0.2, 0.3, 0.5, 0.75, 1.0]},
+    "neighbours_together": {"sizes_m": [3, 5]},
+    "bootstrap_seeds": {
+      "sizes_m": [0, 3, 5],
+      "seeds": [{"from": 771301, "to": 771305}, {"from": 771401, "to": 771450}]
+    },
+    "zscore_instead": {
+      "pairs": [
+        ["zscore_knn", "heq_knn"], ["zscore_knn", "knn"],
+        ["zscore_mlp", "heq_mlp"], ["zscore_mlp", "mlp"]
+      ]
+    },
+    "one_phone_as_target": {
+      "shift": "phones_tuji",
+      "phone": "A12",
+      "methods": ["knn", "heq_knn", "coral_knn", "ot_knn"]
+    },
+    "tuning": {
+      "grid": {
+        "ot_knn": {"strength 0.01": {"strength": 0.01}, "strength 1": {"strength": 1.0}},
+        "dann_mlp": {"reversal 0.1": {"reversal": 0.1}},
+        "tent_mlp": {"learning rate 0.0001": {"learning_rate": 0.0001}}
+      },
+      "not_a_candidate": {"dann_mlp": {"without domain loss": {"domain_weight": 0.0}}}
+    },
+    "pool_cuts": {
+      "shifts": ["facing_library", "months_office"],
+      "methods": {"coral_knn": "knn", "ot_knn": "knn", "adabn_mlp": "mlp"},
+      "random_cuts": 5,
+      "late": {
+        "months_office": [
+          "2019-06-11 to 2020-01-15", "2019-06-11 to 2020-02-19", "2019-06-11 to 2021-04-23"
+        ]
+      }
+    },
+    "distances_to_map": {},
+    "unheard_level": {"shift": "phones_tuji", "phone": "A12", "levels_dbm": [-110.0, -105.0, -100.0]},
+    "phone_difference": {"survey": "tuji_2023"}
+  }
+}

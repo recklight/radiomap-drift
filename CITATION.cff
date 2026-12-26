@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+title: radiomap-drift
+message: Please cite this repository if you use its code or its results.
+abstract: >-
+  How much a k-nearest-neighbour locator loses when the phone, the facing or the time differs from
+  those of the Wi-Fi radio map, and whether unsupervised domain adaptation (CORAL, optimal
+  transport, DANN, AdaBN, TENT) wins it back better than histogram equalization of each scan.
+  171 tasks from three public data sets, scored under a plan that I fixed beforehand on my own
+  computer. Visibility-calibrated matching, a rule for phones that do not report every access
+  point, is tested on the same tasks and on UJIIndoorLoc, DLULIB and the Tampere crowdsourced set.
+authors:
+  - family-names: Chuang
+    given-names: Fu-Kai
+    orcid: https://orcid.org/0009-0009-2123-8230
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/recklight/radiomap-drift
+keywords: [wifi, indoor positioning, radio map, fingerprinting, domain adaptation]
